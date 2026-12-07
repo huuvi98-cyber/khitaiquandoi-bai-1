@@ -463,7 +463,7 @@
     <header
       id="top"
       aria-label="Trang bìa E-Magazine"
-      class="relative min-h-screen lg:min-h-0 lg:aspect-video w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
+      class="relative min-h-[85vh] lg:min-h-0 lg:aspect-[16/7.65] w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
     >
       <!-- Full-bleed background video with parallax & resilient fallback -->
       <div id="hero-media-wrap" class="absolute inset-0 w-full h-full">
@@ -476,7 +476,7 @@
           preload="auto"
           poster="/src/assets/images/hero_defense_cover_1796603948569.jpg"
           aria-label="Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực"
-          class="w-full h-full object-cover object-center will-change-transform scale-[1.03]"
+          class="w-full h-full object-cover object-center will-change-transform scale-[1.03] brightness-[1.2] contrast-[1.06]"
         >
           <source src="/assets/aistudio/Khi_tai-bai_1_9ce72b6b.mp4" type="video/mp4" />
         </video>
@@ -493,10 +493,10 @@
           style="
             background: linear-gradient(
               95deg,
-              rgba(8, 50, 31, 0.86) 0%,
-              rgba(8, 50, 31, 0.56) 45%,
-              rgba(8, 50, 31, 0.2) 80%,
-              rgba(8, 50, 31, 0.32) 100%
+              rgba(8, 50, 31, 0.72) 0%,
+              rgba(8, 50, 31, 0.38) 42%,
+              rgba(8, 50, 31, 0.08) 78%,
+              rgba(8, 50, 31, 0.16) 100%
             );
           "
         ></div>
@@ -505,17 +505,17 @@
           style="
             background: linear-gradient(
               180deg,
-              rgba(8, 50, 31, 0.28) 0%,
-              rgba(8, 50, 31, 0.08) 38%,
-              rgba(8, 50, 31, 0.66) 78%,
-              rgba(8, 50, 31, 0.96) 100%
+              rgba(8, 50, 31, 0.14) 0%,
+              rgba(8, 50, 31, 0.02) 42%,
+              rgba(8, 50, 31, 0.48) 80%,
+              rgba(8, 50, 31, 0.9) 100%
             );
           "
         ></div>
       </div>
 
       <!-- Cover Editorial Typography -->
-      <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-14 sm:pb-20 lg:pb-24">
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-12 sm:pb-16 lg:pb-20">
         <div class="max-w-4xl">
           <!-- Small Upper Kicker Title with sharp luminous line sweeping across -->
           <div class="hero-title-mask mb-2">
@@ -555,21 +555,21 @@
         <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <!-- Left Institutional Margin Column -->
-            <div class="lg:col-span-4 lg:sticky lg:top-24">
-              <div class="h-[2px] w-14 bg-olive-500 mb-5" aria-hidden="true"></div>
-              <div class="space-y-4 font-mono text-xs sm:text-sm text-olive-200 tabular-nums">
-                <div class="flex items-start justify-between gap-4">
-                  <span class="text-olive-300 font-semibold shrink-0">82 năm</span>
-                  <span class="text-right leading-snug">
+            <div class="lg:col-span-4 lg:sticky lg:top-24 text-left">
+              <div class="h-[2px] w-14 bg-olive-500 mb-6" aria-hidden="true"></div>
+              <div class="space-y-7 text-left tabular-nums">
+                <div class="flex flex-col items-start">
+                  <span class="font-display-vn text-4xl sm:text-5xl font-bold text-olive-300 leading-none tracking-tight">82 năm</span>
+                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-sm text-left">
                     <span class="block text-olive-300 font-semibold">Ngày thành lập Quân đội nhân dân Việt Nam</span>
-                    <span class="block text-olive-200/85 mt-0.5">22-12-1944 – 22-12-2026</span>
+                    <span class="block text-olive-200/85 mt-1">22-12-1944 – 22-12-2026</span>
                   </span>
                 </div>
-                <div class="flex items-start justify-between gap-4">
-                  <span class="text-olive-300 font-semibold shrink-0">37 năm</span>
-                  <span class="text-right leading-snug">
+                <div class="flex flex-col items-start pt-5 border-t border-olive-500/25 w-full">
+                  <span class="font-display-vn text-4xl sm:text-5xl font-bold text-olive-300 leading-none tracking-tight">37 năm</span>
+                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-sm text-left">
                     <span class="block text-olive-300 font-semibold">Ngày hội Quốc phòng toàn dân</span>
-                    <span class="block text-olive-200/85 mt-0.5">22-12-1989 – 22-12-2026</span>
+                    <span class="block text-olive-200/85 mt-1">22-12-1989 – 22-12-2026</span>
                   </span>
                 </div>
               </div>
@@ -1742,15 +1742,57 @@
         >
           <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12 sm:space-y-16">
             <!-- BOX 1 -->
-            <aside class="bg-olive-900 border border-olive-500/35 p-7 sm:p-10 reveal-block">
-              <div class="h-[2px] w-12 bg-olive-300 mb-5" aria-hidden="true"></div>
-              <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
-                Hiện nay, Nhà máy Z111 đang vận hành dây chuyền sản xuất hàng loạt súng trường bộ binh STV380 và STV215 với số lượng hàng chục ngàn khẩu mỗi năm, trang bị đại trà cho nhiều đơn vị trong toàn quân, dần thay thế các dòng súng cũ trong quân đội. STV cũng được đưa vào huấn luyện và kiểm tra bắn đạn thật đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng năm 2026.
-              </p>
+            <aside class="bg-olive-900 border border-olive-500/35 overflow-hidden reveal-block">
+              <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                <div
+                  class="editorial-media-frame lg:col-span-4 relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-[2/3] bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/box_1-Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_285321ef.jpg"
+                  data-lightbox-alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50"
+                >
+                  <img
+                    src="/assets/aistudio/box_1-Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_285321ef.jpg"
+                    alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-xl text-olive-300">STV-215 · A50</span>
+                  </div>
+                </div>
+                <div class="lg:col-span-8 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                  <div class="h-[2px] w-12 bg-olive-300 mb-5" aria-hidden="true"></div>
+                  <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
+                    Hiện nay, Nhà máy Z111 đang vận hành dây chuyền sản xuất hàng loạt súng trường bộ binh STV380 và STV215 với số lượng hàng chục ngàn khẩu mỗi năm, trang bị đại trà cho nhiều đơn vị trong toàn quân, dần thay thế các dòng súng cũ trong quân đội. STV cũng được đưa vào huấn luyện và kiểm tra bắn đạn thật đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng năm 2026.
+                  </p>
+                </div>
+              </div>
             </aside>
 
             <!-- BOX 2: STV380 Verbatim + Tabular Metrics Extracted Strictly From BOX 2 -->
             <aside class="bg-olive-900 border border-olive-500/40 overflow-hidden reveal-block">
+              <div
+                class="editorial-media-frame relative w-full aspect-[2/1] bg-olive-950"
+                data-lightbox-src="/assets/aistudio/box_2-Kie__m_tra__u_o__ng_nga__m_STV_380_ta_i_nha__ma_y_Z111.A_nh_HOA_NG_TRIE__U1_4b0b0797.jpg"
+                data-lightbox-alt="Kiểm tra đường ngắm STV 380 tại nhà máy Z111. Ảnh HOÀNG TRIỀU"
+                role="button"
+                tabindex="0"
+                aria-label="Phóng to ảnh kiểm tra đường ngắm súng STV 380 tại nhà máy Z111"
+              >
+                <img
+                  src="/assets/aistudio/box_2-Kie__m_tra__u_o__ng_nga__m_STV_380_ta_i_nha__ma_y_Z111.A_nh_HOA_NG_TRIE__U1_4b0b0797.jpg"
+                  alt="Kiểm tra đường ngắm STV 380 tại nhà máy Z111. Ảnh HOÀNG TRIỀU"
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                />
+                <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6 text-center">
+                  <span class="font-display-vn text-2xl text-olive-300">STV380 · Nhà máy Z111</span>
+                </div>
+              </div>
               <div class="p-7 sm:p-10 border-b border-olive-700/80">
                 <div class="mb-5">
                   <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
@@ -1791,54 +1833,20 @@
               </div>
             </aside>
 
-            <!-- BOX 3: Súng máy 7,62-6N Asymmetric 2-column feature with matched height -->
-            <aside class="bg-olive-900 border border-olive-500/35 overflow-hidden reveal-block">
-              <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                <!-- Left Visual Column -->
-                <div
-                  class="editorial-media-frame lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-olive-950"
-                  data-lightbox-src="/src/assets/images/rotary_system_tech_1796603951662.jpg"
-                  data-lightbox-alt="Súng máy 7,62-6N cụm 6 nòng xoay"
-                  role="button"
-                  tabindex="0"
-                  aria-label="Phóng to hình ảnh súng máy 7,62-6N"
-                >
-                  <img
-                    src="/src/assets/images/rotary_system_tech_1796603951662.jpg"
-                    alt="Súng máy 7,62-6N cụm 6 nòng xoay"
-                    referrerpolicy="no-referrer"
-                    loading="lazy"
-                    class="w-full h-full object-cover"
-                  />
-                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6">
-                    <span class="font-display-vn text-2xl text-olive-300">7,62-6N</span>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    class="absolute bottom-4 right-4 w-10 h-10 bg-olive-950/80 text-paper-50 flex items-center justify-center backdrop-blur-sm border border-olive-300/25"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                    </svg>
-                  </span>
-                </div>
-
-                <!-- Right Verbatim BOX 3 Content -->
-                <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-                  <div class="mb-5">
-                    <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
-                      Súng máy 7,62-6N
-                    </h3>
-                  </div>
-                  <div class="prose-emag-dark">
-                    <p>
-                      Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun), nguyên mẫu tham khảo trực tiếp là dòng súng máy M134 Minigun của Mỹ. Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
-                    </p>
-                    <p class="mb-0">
-                      Súng có hỏa lực mạnh, được trang bị trên các phương tiện chiến đấu, tàu xuồng chiến đấu, trực thăng, máy bay, dùng để kiềm chế hỏa lực, tiêu hao sinh lực đối phương; tích hợp trên các hệ thống điều khiển tự động tiêu diệt UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
-                    </p>
-                  </div>
-                </div>
+            <!-- BOX 3: Súng máy 7,62-6N -->
+            <aside class="bg-olive-900 border border-olive-500/35 p-7 sm:p-10 reveal-block">
+              <div class="mb-5">
+                <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
+                  Súng máy 7,62-6N
+                </h3>
+              </div>
+              <div class="prose-emag-dark">
+                <p>
+                  Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun), nguyên mẫu tham khảo trực tiếp là dòng súng máy M134 Minigun của Mỹ. Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
+                </p>
+                <p class="mb-0">
+                  Súng có hỏa lực mạnh, được trang bị trên các phương tiện chiến đấu, tàu xuồng chiến đấu, trực thăng, máy bay, dùng để kiềm chế hỏa lực, tiêu hao sinh lực đối phương; tích hợp trên các hệ thống điều khiển tự động tiêu diệt UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
+                </p>
               </div>
             </aside>
           </div>
