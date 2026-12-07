@@ -199,6 +199,45 @@
         animation-play-state: paused;
       }
 
+      /* Enlarged parade gliding strip with 10% hover/touch zoom */
+      .parade-glide-zoom {
+        position: relative;
+      }
+
+      .parade-glide-zoom:hover,
+      .parade-glide-zoom:focus-within {
+        z-index: 25;
+      }
+
+      .parade-glide-zoom .glide-marquee {
+        overflow-x: clip;
+        overflow-y: visible;
+        padding-block: 2rem;
+        margin-block: -2rem;
+      }
+
+      .parade-glide-zoom .editorial-media-frame {
+        position: relative;
+        z-index: 1;
+        transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+      }
+
+      .parade-glide-zoom .editorial-media-frame:hover,
+      .parade-glide-zoom .editorial-media-frame:focus-visible,
+      .parade-glide-zoom .editorial-media-frame:active {
+        transform: scale(1.1);
+        z-index: 30;
+        box-shadow: 0 22px 44px -12px rgba(8, 50, 31, 0.45);
+      }
+
+      .parade-glide-zoom .editorial-media-frame:hover img,
+      .parade-glide-zoom .editorial-media-frame:focus-visible img,
+      .parade-glide-zoom .editorial-media-frame:active img {
+        transform: scale(1);
+      }
+
       .glide-group {
         display: flex;
         flex-shrink: 0;
@@ -560,15 +599,15 @@
               <div class="space-y-7 text-left tabular-nums">
                 <div class="flex flex-col items-start">
                   <span class="font-display-vn text-4xl sm:text-5xl font-bold text-olive-300 leading-none tracking-tight">82 năm</span>
-                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-sm text-left">
-                    <span class="block text-olive-300 font-semibold">Ngày thành lập Quân đội nhân dân Việt Nam</span>
+                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-[0.8rem] tracking-[-0.02em] text-left">
+                    <span class="block text-olive-300 font-semibold lg:whitespace-nowrap">Ngày thành lập Quân đội nhân dân Việt&nbsp;Nam</span>
                     <span class="block text-olive-200/85 mt-1">22-12-1944 – 22-12-2026</span>
                   </span>
                 </div>
                 <div class="flex flex-col items-start pt-5 border-t border-olive-500/25 w-full">
                   <span class="font-display-vn text-4xl sm:text-5xl font-bold text-olive-300 leading-none tracking-tight">37 năm</span>
-                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-sm text-left">
-                    <span class="block text-olive-300 font-semibold">Ngày hội Quốc phòng toàn dân</span>
+                  <span class="block mt-2.5 leading-snug font-mono text-xs sm:text-[0.8rem] tracking-[-0.02em] text-left">
+                    <span class="block text-olive-300 font-semibold lg:whitespace-nowrap">Ngày hội Quốc phòng toàn&nbsp;dân</span>
                     <span class="block text-olive-200/85 mt-1">22-12-1989 – 22-12-2026</span>
                   </span>
                 </div>
@@ -1449,13 +1488,13 @@
           </div>
 
           <!-- Horizontal Gliding Photo Strip: 8 Parade Formations with STV -->
-          <figure class="mt-10 sm:mt-14 w-full reveal-block">
+          <figure class="parade-glide-zoom mt-10 sm:mt-14 w-full reveal-block">
             <div class="glide-marquee" aria-label="Dải ảnh ngang các khối chiến sĩ mang súng STV tại A50 và A80">
-              <div class="glide-track" style="animation-duration: 76s;">
+              <div class="glide-track" style="animation-duration: 92s;">
                 <!-- Primary Set (8 Photos) -->
                 <div class="glide-group">
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
                     data-lightbox-alt="Khối chiến sĩ đặc công được trang bị STV-022 tại A50. Ảnh HOÀNG TRIỀU"
                     role="button"
@@ -1475,7 +1514,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
                     data-lightbox-alt="Khối chiến sĩ tăng thiết giáp được trang bị vũ khí súng tiểu liên Việt Nam STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                     role="button"
@@ -1495,7 +1534,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
                     data-lightbox-alt="Khối nam sĩ quan an ninh mạng và phòng chống tội phạm sử dụng công nghệ cao với súng STV 380 và súng phóng lựu kẹp nòng 40mm tại A80. Ảnh Hoàng Triều"
                     role="button"
@@ -1515,7 +1554,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
                     data-lightbox-alt="Khối nữ chiến sĩ Biệt động trang bị súng STV-215. Ảnh Hoàng Triều"
                     role="button"
@@ -1535,7 +1574,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
                     data-lightbox-alt="Khối nữ gìn giữ hòa bình trang bị STV 215. Ảnh HOÀNG TRIỀU"
                     role="button"
@@ -1555,7 +1594,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
                     data-lightbox-alt="Khối tác chiến không gian mạng được trang bị súng tiểu liên STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                     role="button"
@@ -1575,7 +1614,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
                     data-lightbox-alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                     role="button"
@@ -1595,7 +1634,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
                     data-lightbox-alt="Khối chiến sĩ lục quân mang súng STV-380 có gắn ống phóng lựu dưới nòng OPL-40M. Ảnh: HOÀNG TRIỀU"
                     role="button"
@@ -1618,7 +1657,7 @@
                 <!-- Seamless Loop Duplicate Set (8 Photos) -->
                 <div class="glide-group glide-group-dup" aria-hidden="true">
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
                     data-lightbox-alt="Khối chiến sĩ đặc công được trang bị STV-022 tại A50. Ảnh HOÀNG TRIỀU"
                   >
@@ -1632,7 +1671,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
                     data-lightbox-alt="Khối chiến sĩ tăng thiết giáp được trang bị vũ khí súng tiểu liên Việt Nam STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                   >
@@ -1646,7 +1685,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
                     data-lightbox-alt="Khối nam sĩ quan an ninh mạng và phòng chống tội phạm sử dụng công nghệ cao với súng STV 380 và súng phóng lựu kẹp nòng 40mm tại A80. Ảnh Hoàng Triều"
                   >
@@ -1660,7 +1699,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
                     data-lightbox-alt="Khối nữ chiến sĩ Biệt động trang bị súng STV-215. Ảnh Hoàng Triều"
                   >
@@ -1674,7 +1713,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
                     data-lightbox-alt="Khối nữ gìn giữ hòa bình trang bị STV 215. Ảnh HOÀNG TRIỀU"
                   >
@@ -1688,7 +1727,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
                     data-lightbox-alt="Khối tác chiến không gian mạng được trang bị súng tiểu liên STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                   >
@@ -1702,7 +1741,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
                     data-lightbox-alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
                   >
@@ -1716,7 +1755,7 @@
                   </div>
 
                   <div
-                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    class="editorial-media-frame relative flex-shrink-0 w-[88vw] sm:w-[68vw] lg:w-[56vw] max-w-[860px] aspect-[3/2] bg-olive-950"
                     data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
                     data-lightbox-alt="Khối chiến sĩ lục quân mang súng STV-380 có gắn ống phóng lựu dưới nòng OPL-40M. Ảnh: HOÀNG TRIỀU"
                   >
