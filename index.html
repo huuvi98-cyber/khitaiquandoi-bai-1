@@ -361,6 +361,55 @@
         will-change: transform, opacity;
       }
 
+      /* Forged steel metallic finish with sweeping specular light reflection for STV */
+      @keyframes stvMetallicSheen {
+        0%,
+        18% {
+          background-position: 140% 0, 0 0;
+        }
+        52% {
+          background-position: -45% 0, 0 0;
+        }
+        100% {
+          background-position: -45% 0, 0 0;
+        }
+      }
+
+      .stv-metallic {
+        display: inline-block;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        background-image:
+          linear-gradient(
+            115deg,
+            transparent 0%,
+            transparent 38%,
+            rgba(255, 255, 255, 0.14) 44%,
+            rgba(255, 255, 255, 0.98) 50%,
+            rgba(232, 236, 224, 0.28) 55%,
+            transparent 62%,
+            transparent 100%
+          ),
+          linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #e6ebe4 22%,
+            #9aa69d 47%,
+            #f8faf4 52%,
+            #c6cfc7 75%,
+            #7e8b82 100%
+          );
+        background-size: 260% 100%, 100% 100%;
+        background-position: 140% 0, 0 0;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 3px 12px rgba(4, 24, 15, 0.78))
+          drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));
+        animation: stvMetallicSheen 4.6s cubic-bezier(0.22, 1, 0.36, 1) 650ms infinite;
+      }
+
       /* Fallback container when media fails */
       .img-fallback {
         display: none;
@@ -414,7 +463,7 @@
     <header
       id="top"
       aria-label="Trang bìa E-Magazine"
-      class="relative min-h-screen w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
+      class="relative min-h-screen lg:min-h-0 lg:aspect-video w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
     >
       <!-- Full-bleed background video with parallax & resilient fallback -->
       <div id="hero-media-wrap" class="absolute inset-0 w-full h-full">
@@ -486,7 +535,7 @@
                 <span class="inline-block font-light tracking-[0.16em] text-olive-300 pb-1 border-b border-olive-300/80">Bài 1:</span>
               </span>
               <span class="block">
-                <span class="font-bold text-[1.22em] tracking-[0.03em] text-paper-50">STV</span>
+                <span class="stv-metallic font-bold text-[1.22em] tracking-[0.03em]">STV</span>
                 <span class="font-semibold text-[0.85em] tracking-tight text-paper-100"> và câu chuyện</span>
               </span>
               <span class="block font-semibold text-[0.85em] tracking-tight text-paper-100">vượt qua huyền thoại</span>
@@ -1146,68 +1195,543 @@
             </div>
           </div>
 
-          <!-- Narrative Body of Section 2 -->
+          <!-- Narrative Body of Section 2 (Paragraph 1) -->
           <div class="max-w-3xl mx-auto px-5 sm:px-8 prose-emag reveal-block">
-            <p>
-              Chứng kiến một khẩu STV380 thành hình tại Nhà máy Z111 là một trải nghiệm đặc biệt. Một khẩu STV380 gồm khoảng 120 chi tiết, được chế tạo trên dây chuyền khép kín. Việc tự chủ thiết kế, làm chủ công nghệ vật liệu, cơ khí chính xác, chế tạo nòng súng, xử lý nhiệt, kiểm soát sai số, tổng lắp và thử nghiệm khắt khe làm nên chất lượng của STV380. Mỗi chi tiết đều đòi hỏi độ chính xác cao, kết tinh tri thức và kinh nghiệm của đội ngũ kỹ sư, người lính thợ.
-            </p>
-            <p>
-              Trung úy Lê Ngọc Anh, Trợ lý Kỹ thuật Phân xưởng Tổng lắp - Xí nghiệp A, Nhà máy Z111, chia sẻ, công đoạn quan trọng nhất trong quá trình tổng lắp súng STV là ép nòng vào hộp. Sự chuẩn xác về kích thước ở khâu này ảnh hưởng trực tiếp đến độ chính xác của súng khi thực hiện bắn. Trong các bộ phận của súng, theo Trung tá Nguyễn Văn Đức, nòng súng là một trong những chi tiết khó nhất đối với người thiết kế, chế tạo bởi những yêu cầu đặc biệt khắt khe về hình học bên trong, rãnh xoắn, bề mặt lòng nòng. Để đáp ứng những yêu cầu ấy, Nhà máy Z111 đã đầu tư dây chuyền sản xuất chuyên biệt, ứng dụng công nghệ tiên tiến với sự hỗ trợ của hệ thống robot tự động hóa, bảo đảm độ chính xác và đồng đều tuyệt đối. Sau khi gia công cơ khí, nòng súng được qua khâu xử lý nhiệt luyện để nâng cao cơ tính vật liệu. Bề mặt và lòng nòng được xử lý bằng các công nghệ như mạ crom, phốt phát hóa và ủ để bảo vệ nòng súng khỏi ăn mòn, chịu áp suất lớn. Công tác kiểm soát chất lượng còn có sự hỗ trợ của hệ thống đo kiểm 3D hiện đại, cho phép kiểm tra với độ chính xác cao ngay cả những chi tiết có hình dạng phức tạp mà các phương pháp đo lường truyền thống khó đáp ứng. Súng sau khi tổng lắp hoàn thiện được bắn đạn cao liều (áp suất cao) để thử độ bền nòng, sau đó 100% thành phải trải qua bắn kiểm tra độ chính xác và tính linh hoạt cơ cấu tại trường bắn trong khuôn viên nhà máy trước khi nhập kho.
-            </p>
             <p class="mb-0">
-              Bên cạnh dòng STV, Nhà máy Z111 đã và đang nội địa hóa nhiều công nghệ đặc chủng, nghiên cứu, phát triển nhiều chủng loại vũ khí mới, từng bước tự chủ sản xuất. Thượng tá Đặng Duy Thái cho biết, hiện nay, các loại súng bộ binh có nòng xoắn do Z111 sản xuất, bảo đảm nhu cầu trang bị cho toàn quân. Nhà máy làm chủ tất cả các công nghệ, từ công nghệ tạo phôi cho đến công nghệ cuối cùng là bảo vệ bề mặt, đồng thời có năng lực thử nghiệm sản phẩm trong những điều kiện môi trường khác nhau. Bên cạnh STV đã được trang bị rộng rãi cho các lực lượng vũ trang, Nhà máy Z111 còn phát triển các dòng súng trung liên, đại liên, súng máy đa nòng và súng bắn tỉa trang bị cho lực lượng đặc biệt. Trong đó, SM7,62-6N là một trong những sản phẩm có độ phức tạp cao của vũ khí bộ binh hiện nay. Đây là dòng súng máy 6 nòng xoay kiểu Gatling, có hỏa lực mạnh, khả năng tích hợp trên nhiều phương tiện chiến đấu và các hệ thống điều khiển tự động, đáp ứng yêu cầu tác chiến trong điều kiện xuất hiện ngày càng nhiều phương tiện không người lái như UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
+              Chứng kiến một khẩu STV380 thành hình tại Nhà máy Z111 là một trải nghiệm đặc biệt. Một khẩu STV380 gồm khoảng 120 chi tiết, được chế tạo trên dây chuyền khép kín. Việc tự chủ thiết kế, làm chủ công nghệ vật liệu, cơ khí chính xác, chế tạo nòng súng, xử lý nhiệt, kiểm soát sai số, tổng lắp và thử nghiệm khắt khe làm nên chất lượng của STV380. Mỗi chi tiết đều đòi hỏi độ chính xác cao, kết tinh tri thức và kinh nghiệm của đội ngũ kỹ sư, người lính thợ.
             </p>
           </div>
 
-          <!-- Editorial Split: Paragraph 4 + Portrait Photo Right -->
-          <div class="max-w-5xl mx-auto px-5 sm:px-8 my-8 sm:my-10 reveal-block">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class="md:col-span-7 prose-emag">
-                <p class="mb-0">
-                  Không dừng lại ở đó, phạm vi nghiên cứu của nhà máy ngày càng được mở rộng, hướng tới những sản phẩm có hàm lượng công nghệ cao, khả năng tích hợp hệ thống và tính thông minh, hỏa lực mạnh. Theo Thượng tá Đặng Duy Thái, nhà máy đang tham gia nghiên cứu, chế tạo, phát triển nhiều dòng sản phẩm như xe thiết giáp chở quân chiến đấu XTC-03, các sản phẩm chống UAV, robot chiến đấu, robot tải thương và các thiết bị hỗ trợ hậu cần trên chiến trường… Mỗi nhiệm vụ mới đặt ra những yêu cầu cao hơn về năng lực nghiên cứu, trình độ công nghệ và sức sáng tạo của đội ngũ cán bộ, kỹ sư, người lính thợ.
-                </p>
-              </div>
-              <figure class="md:col-span-5 m-0">
+          <!-- 6-Photo Editorial Mosaic Cluster: Trigger, Barrel & Final Assembly at Z111 -->
+          <figure class="my-10 sm:my-14 max-w-6xl mx-auto px-5 sm:px-8 reveal-block">
+            <div class="space-y-3 sm:space-y-4">
+              <!-- Row 1: 7 cols (Lắp cò 3:2) + 5 cols (Lắp nòng near-square) -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
                 <div
-                  class="editorial-media-frame relative aspect-square w-full bg-olive-950"
-                  data-lightbox-src="/assets/aistudio/Thu_o__ng_ta___a__ng_Duy_Tha_i__Bi__thu___a_ng_u_y__Pho__Gia_m__o__c_Nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_468e73cf.jpg"
-                  data-lightbox-alt="Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111. Ảnh HOÀNG TRIỀU"
+                  class="editorial-media-frame relative md:col-span-7 aspect-[3/2] bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/La__p_co__STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U2_9bf20374.jpg"
+                  data-lightbox-alt="Lắp cò, lắp nòng và lắp ráp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
                   role="button"
                   tabindex="0"
-                  aria-label="Phóng to ảnh chân dung Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111"
+                  aria-label="Phóng to ảnh lắp cò STV380 tại nhà máy Z111"
                 >
                   <img
-                    src="/assets/aistudio/Thu_o__ng_ta___a__ng_Duy_Tha_i__Bi__thu___a_ng_u_y__Pho__Gia_m__o__c_Nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_468e73cf.jpg"
-                    alt="Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111. Ảnh HOÀNG TRIỀU"
+                    src="/assets/aistudio/La__p_co__STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U2_9bf20374.jpg"
+                    alt="Lắp cò STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Lắp cò STV380 · Z111</span>
+                  </div>
+                </div>
+
+                <div
+                  class="editorial-media-frame relative md:col-span-5 aspect-[10/9] md:aspect-auto md:h-full bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/La__p_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_4__1__8e1bf0ca.jpg"
+                  data-lightbox-alt="Lắp cò, lắp nòng và lắp ráp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh lắp nòng STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/La__p_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_4__1__8e1bf0ca.jpg"
+                    alt="Lắp nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
                     referrerpolicy="no-referrer"
                     loading="lazy"
                     class="w-full h-full object-cover object-top"
                   />
                   <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
-                    <span class="font-display-vn text-xl text-olive-300">Thượng tá Đặng Duy Thái</span>
+                    <span class="font-display-vn text-lg text-olive-300">Lắp nòng STV380 · Z111</span>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="absolute bottom-3 right-3 w-9 h-9 bg-olive-950/80 text-paper-50 flex items-center justify-center backdrop-blur-sm border border-olive-300/25"
-                  >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                    </svg>
-                  </span>
                 </div>
-                <figcaption class="mt-3 text-sm leading-relaxed text-olive-700 font-serif italic border-l-2 border-olive-500 pl-3">
-                  Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111. <span class="not-italic font-medium text-olive-900">Ảnh HOÀNG TRIỀU</span>
-                </figcaption>
-              </figure>
+              </div>
+
+              <!-- Row 2: 5 cols (Lắp hoàn thiện near-square) + 7 cols (Lắp ráp hoàn thiện 3:2) -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+                <div
+                  class="editorial-media-frame relative md:col-span-5 aspect-[10/9] md:aspect-auto md:h-full bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/La__p_hoa_n_thie__n_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_2_68f4726b.jpg"
+                  data-lightbox-alt="Lắp cò, lắp nòng và lắp ráp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh lắp hoàn thiện STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/La__p_hoa_n_thie__n_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_2_68f4726b.jpg"
+                    alt="Lắp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Lắp hoàn thiện STV380 · Z111</span>
+                  </div>
+                </div>
+
+                <div
+                  class="editorial-media-frame relative md:col-span-7 aspect-[3/2] bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/La__p_ra_p_hoa_n_thie__n_STV-380_ta_i_nha__ma_y_Z-111._A_nh_HOA_NG_TRIE__U_1_edf16996.jpg"
+                  data-lightbox-alt="Lắp cò, lắp nòng và lắp ráp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh lắp ráp hoàn thiện STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/La__p_ra_p_hoa_n_thie__n_STV-380_ta_i_nha__ma_y_Z-111._A_nh_HOA_NG_TRIE__U_1_edf16996.jpg"
+                    alt="Lắp ráp hoàn thiện STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Lắp ráp hoàn thiện STV380 · Z111</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <figcaption class="mt-3.5 text-right">
+              <span class="inline-block text-sm sm:text-[0.95rem] leading-relaxed text-olive-700 font-serif italic border-r-2 border-olive-500 pr-3.5">
+                Lắp cò, lắp nòng và lắp ráp hoàn thiện STV380 tại nhà máy Z111. <span class="not-italic font-medium text-olive-900">Ảnh: HOÀNG TRIỀU</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Narrative Body of Section 2 (Paragraph 2) -->
+          <div class="max-w-3xl mx-auto px-5 sm:px-8 prose-emag reveal-block">
+            <p class="mb-0">
+              Trung úy Lê Ngọc Anh, Trợ lý Kỹ thuật Phân xưởng Tổng lắp - Xí nghiệp A, Nhà máy Z111, chia sẻ, công đoạn quan trọng nhất trong quá trình tổng lắp súng STV là ép nòng vào hộp. Sự chuẩn xác về kích thước ở khâu này ảnh hưởng trực tiếp đến độ chính xác của súng khi thực hiện bắn. Trong các bộ phận của súng, theo Trung tá Nguyễn Văn Đức, nòng súng là một trong những chi tiết khó nhất đối với người thiết kế, chế tạo bởi những yêu cầu đặc biệt khắt khe về hình học bên trong, rãnh xoắn, bề mặt lòng nòng. Để đáp ứng những yêu cầu ấy, Nhà máy Z111 đã đầu tư dây chuyền sản xuất chuyên biệt, ứng dụng công nghệ tiên tiến với sự hỗ trợ của hệ thống robot tự động hóa, bảo đảm độ chính xác và đồng đều tuyệt đối. Sau khi gia công cơ khí, nòng súng được qua khâu xử lý nhiệt luyện để nâng cao cơ tính vật liệu. Bề mặt và lòng nòng được xử lý bằng các công nghệ như mạ crom, phốt phát hóa và ủ để bảo vệ nòng súng khỏi ăn mòn, chịu áp suất lớn. Công tác kiểm soát chất lượng còn có sự hỗ trợ của hệ thống đo kiểm 3D hiện đại, cho phép kiểm tra với độ chính xác cao ngay cả những chi tiết có hình dạng phức tạp mà các phương pháp đo lường truyền thống khó đáp ứng. Súng sau khi tổng lắp hoàn thiện được bắn đạn cao liều (áp suất cao) để thử độ bền nòng, sau đó 100% thành phải trải qua bắn kiểm tra độ chính xác và tính linh hoạt cơ cấu tại trường bắn trong khuôn viên nhà máy trước khi nhập kho.
+            </p>
           </div>
 
-          <!-- Closing Paragraph of Section 2 -->
+          <!-- Editorial Photo Below Paragraph 2 -->
+          <figure class="my-10 sm:my-14 max-w-5xl mx-auto px-5 sm:px-8 reveal-block">
+            <div
+              class="editorial-media-frame relative aspect-[3/2] w-full bg-olive-950"
+              data-lightbox-src="/assets/aistudio/La__p_ra_p_su_ng_bo___binh_STV_215_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_6_1039dd03.jpg"
+              data-lightbox-alt="Lắp ráp súng bộ binh STV 215 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+              role="button"
+              tabindex="0"
+              aria-label="Phóng to ảnh công nhân lắp ráp súng bộ binh STV tại nhà máy Z111"
+            >
+              <img
+                src="/assets/aistudio/La__p_ra_p_su_ng_bo___binh_STV_215_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_6_1039dd03.jpg"
+                alt="Lắp ráp súng bộ binh STV 215 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                referrerpolicy="no-referrer"
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+              <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                <span class="font-display-vn text-lg text-olive-300">Nhà máy Z111</span>
+              </div>
+            </div>
+            <figcaption class="mt-3.5 text-right">
+              <span class="inline-block text-sm sm:text-[0.95rem] leading-relaxed text-olive-700 font-serif italic border-r-2 border-olive-500 pr-3.5">
+                Lắp ráp súng bộ binh STV 215 tại nhà máy Z111. <span class="not-italic font-medium text-olive-900">Ảnh: HOÀNG TRIỀU</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Narrative Body of Section 2 (Paragraph 3) -->
           <div class="max-w-3xl mx-auto px-5 sm:px-8 prose-emag reveal-block">
+            <p class="mb-0">
+              Bên cạnh dòng STV, Nhà máy Z111 đã và đang nội địa hóa nhiều công nghệ đặc chủng, nghiên cứu, phát triển nhiều chủng loại vũ khí mới, từng bước tự chủ sản xuất. Thượng tá Đặng Duy Thái cho biết, hiện nay, các loại súng bộ binh có nòng xoắn do Z111 sản xuất, bảo đảm nhu cầu trang bị cho toàn quân. Nhà máy làm chủ tất cả các công nghệ, từ công nghệ tạo phôi cho đến công nghệ cuối cùng là bảo vệ bề mặt, đồng thời có năng lực thử nghiệm sản phẩm trong những điều kiện môi trường khác nhau. Bên cạnh STV đã được trang bị rộng rãi cho các lực lượng vũ trang, Nhà máy Z111 còn phát triển các dòng súng trung liên, đại liên, súng máy đa nòng và súng bắn tỉa trang bị cho lực lượng đặc biệt. Trong đó, SM7,62-6N là một trong những sản phẩm có độ phức tạp cao của vũ khí bộ binh hiện nay. Đây là dòng súng máy 6 nòng xoay kiểu Gatling, có hỏa lực mạnh, khả năng tích hợp trên nhiều phương tiện chiến đấu và các hệ thống điều khiển tự động, đáp ứng yêu cầu tác chiến trong điều kiện xuất hiện ngày càng nhiều phương tiện không người lái như UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
+            </p>
+          </div>
+
+          <!-- 4-Photo Editorial Cluster: Barrel Forging (Rèn nòng STV380) at Z111 -->
+          <figure class="my-10 sm:my-14 max-w-6xl mx-auto px-5 sm:px-8 reveal-block">
+            <div class="space-y-3 sm:space-y-4">
+              <!-- Row 1: 7 cols (Wide Forging Machine) + 5 cols (Near-Square Bore Gauge Check) -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+                <div
+                  class="editorial-media-frame relative md:col-span-7 aspect-[3/2] bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_18_e6491a16.jpg"
+                  data-lightbox-alt="Rèn nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh dây chuyền rèn nòng STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_18_e6491a16.jpg"
+                    alt="Dây chuyền rèn nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Rèn nòng STV380 · Z111</span>
+                  </div>
+                </div>
+
+                <div
+                  class="editorial-media-frame relative md:col-span-5 aspect-[10/9] md:aspect-auto md:h-full bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_3_a2e05298.jpg"
+                  data-lightbox-alt="Rèn nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh đo kiểm chính xác lòng nòng STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_3_a2e05298.jpg"
+                    alt="Kiểm tra kỹ thuật nòng súng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Rèn nòng STV380 · Z111</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Dual 3:2 Landscapes (Bore Inspection + Barrel Blanks) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div
+                  class="editorial-media-frame relative aspect-[3/2] w-full bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_11_274922ec.jpg"
+                  data-lightbox-alt="Rèn nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh kỹ sư kiểm tra lòng nòng súng STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_11_274922ec.jpg"
+                    alt="Kỹ sư kiểm tra lòng nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Rèn nòng STV380 · Z111</span>
+                  </div>
+                </div>
+
+                <div
+                  class="editorial-media-frame relative aspect-[3/2] w-full bg-olive-950"
+                  data-lightbox-src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_5826279f.jpg"
+                  data-lightbox-alt="Rèn nòng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to ảnh phôi nòng súng STV380 tại nhà máy Z111"
+                >
+                  <img
+                    src="/assets/aistudio/Re_n_no_ng_STV380_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_5826279f.jpg"
+                    alt="Phôi nòng súng STV380 tại nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-full object-cover object-center"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-lg text-olive-300">Rèn nòng STV380 · Z111</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="mt-3.5 text-right">
+              <span class="inline-block text-sm sm:text-[0.95rem] leading-relaxed text-olive-700 font-serif italic border-r-2 border-olive-500 pr-3.5">
+                Rèn nòng STV380 tại nhà máy Z111. <span class="not-italic font-medium text-olive-900">Ảnh: HOÀNG TRIỀU</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Closing Paragraphs of Section 2 (Paragraphs 4 & 5) -->
+          <div class="max-w-3xl mx-auto px-5 sm:px-8 prose-emag reveal-block">
+            <p>
+              Không dừng lại ở đó, phạm vi nghiên cứu của nhà máy ngày càng được mở rộng, hướng tới những sản phẩm có hàm lượng công nghệ cao, khả năng tích hợp hệ thống và tính thông minh, hỏa lực mạnh. Theo Thượng tá Đặng Duy Thái, nhà máy đang tham gia nghiên cứu, chế tạo, phát triển nhiều dòng sản phẩm như xe thiết giáp chở quân chiến đấu XTC-03, các sản phẩm chống UAV, robot chiến đấu, robot tải thương và các thiết bị hỗ trợ hậu cần trên chiến trường… Mỗi nhiệm vụ mới đặt ra những yêu cầu cao hơn về năng lực nghiên cứu, trình độ công nghệ và sức sáng tạo của đội ngũ cán bộ, kỹ sư, người lính thợ.
+            </p>
             <p class="mb-0">
               Gần 70 năm trước, trong điều kiện chiến tranh thiếu thốn, những người lính quân giới ở Z111 bắt đầu với nhiệm vụ sửa chữa, cải tiến vũ khí. Hôm nay, với sự vun bồi trí thức, các thế hệ tiếp nối đã có thể chủ động nghiên cứu, thiết kế, chế tạo nhiều sản phẩm hiện đại. Suốt gần 7 thập niên ấy, điều không thay đổi là trách nhiệm của những người lính trong nhà máy với đồng đội. Còn điều ngày càng được bồi đắp là tri thức, sức sáng tạo và năng lực tự chủ công nghệ của những người lính quân giới Việt Nam. Những khẩu súng STV trên tay người lính hôm nay mang theo cả trí tuệ và trái tim yêu thương của những người lính quân giới Z111
             </p>
           </div>
+
+          <!-- Horizontal Gliding Photo Strip: 8 Parade Formations with STV -->
+          <figure class="mt-10 sm:mt-14 w-full reveal-block">
+            <div class="glide-marquee" aria-label="Dải ảnh ngang các khối chiến sĩ mang súng STV tại A50 và A80">
+              <div class="glide-track" style="animation-duration: 76s;">
+                <!-- Primary Set (8 Photos) -->
+                <div class="glide-group">
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
+                    data-lightbox-alt="Khối chiến sĩ đặc công được trang bị STV-022 tại A50. Ảnh HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối chiến sĩ đặc công được trang bị STV-022 tại A50"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
+                      alt="Khối chiến sĩ đặc công được trang bị STV-022 tại A50. Ảnh HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-022 · A50</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
+                    data-lightbox-alt="Khối chiến sĩ tăng thiết giáp được trang bị vũ khí súng tiểu liên Việt Nam STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối chiến sĩ tăng thiết giáp được trang bị súng STV-215 tại A50"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
+                      alt="Khối chiến sĩ tăng thiết giáp được trang bị vũ khí súng tiểu liên Việt Nam STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-215 · A50</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
+                    data-lightbox-alt="Khối nam sĩ quan an ninh mạng và phòng chống tội phạm sử dụng công nghệ cao với súng STV 380 và súng phóng lựu kẹp nòng 40mm tại A80. Ảnh Hoàng Triều"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối nam sĩ quan an ninh mạng mang súng STV 380 tại A80"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
+                      alt="Khối nam sĩ quan an ninh mạng và phòng chống tội phạm sử dụng công nghệ cao với súng STV 380 và súng phóng lựu kẹp nòng 40mm tại A80. Ảnh Hoàng Triều"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-380 · A80</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
+                    data-lightbox-alt="Khối nữ chiến sĩ Biệt động trang bị súng STV-215. Ảnh Hoàng Triều"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối nữ chiến sĩ Biệt động trang bị súng STV-215"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
+                      alt="Khối nữ chiến sĩ Biệt động trang bị súng STV-215. Ảnh Hoàng Triều"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-215 · Biệt động</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
+                    data-lightbox-alt="Khối nữ gìn giữ hòa bình trang bị STV 215. Ảnh HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối nữ gìn giữ hòa bình trang bị STV 215"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
+                      alt="Khối nữ gìn giữ hòa bình trang bị STV 215. Ảnh HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-215 · Gìn giữ hòa bình</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
+                    data-lightbox-alt="Khối tác chiến không gian mạng được trang bị súng tiểu liên STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối tác chiến không gian mạng trang bị STV-215 tại A50"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
+                      alt="Khối tác chiến không gian mạng được trang bị súng tiểu liên STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-215 · Tác chiến mạng</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
+                    data-lightbox-alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối đặc nhiệm dù với súng STV-215 tại A50"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
+                      alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-215 · Đặc nhiệm dù</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
+                    data-lightbox-alt="Khối chiến sĩ lục quân mang súng STV-380 có gắn ống phóng lựu dưới nòng OPL-40M. Ảnh: HOÀNG TRIỀU"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to ảnh Khối chiến sĩ lục quân mang súng STV-380 gắn ống phóng lựu OPL-40M"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
+                      alt="Khối chiến sĩ lục quân mang súng STV-380 có gắn ống phóng lựu dưới nòng OPL-40M. Ảnh: HOÀNG TRIỀU"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-900 to-olive-950 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-lg text-olive-300">STV-380 · OPL-40M</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Seamless Loop Duplicate Set (8 Photos) -->
+                <div class="glide-group glide-group-dup" aria-hidden="true">
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
+                    data-lightbox-alt="Khối chiến sĩ đặc công được trang bị STV-022 tại A50. Ảnh HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si___a__c_co_ng__u_o__c_trang_bi__STV-022_ta_i_A50._A_nh_HOA_NG_TRIE__U_d6e7149c.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
+                    data-lightbox-alt="Khối chiến sĩ tăng thiết giáp được trang bị vũ khí súng tiểu liên Việt Nam STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si__ta_ng_thie__t_gia_p__u_o__c_trang_bi__vu__khi__su_ng_tie__u_lie_n_Vie__t_Nam_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_4_d320c24a.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
+                    data-lightbox-alt="Khối nam sĩ quan an ninh mạng và phòng chống tội phạm sử dụng công nghệ cao với súng STV 380 và súng phóng lựu kẹp nòng 40mm tại A80. Ảnh Hoàng Triều"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nam_si__quan_an_ninh_ma_ng_va__pho_ng_cho__ng_to__i_pha_m_su___du_ng_co_ng_nghe___cao_vo__i_su_ng_STV_380__va__su_ng_pho_ng_lu__u_ke_p_no_ng_40mm_ta_i_A80._A_nh_Hoa_ng_Trie__u_2_79c0992f.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
+                    data-lightbox-alt="Khối nữ chiến sĩ Biệt động trang bị súng STV-215. Ảnh Hoàng Triều"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nu___chie__n_si__Bie__t__o__ng_trang_bi__su_ng_STV-215._A_nh_Hoa_ng_Trie__u2_8aa57c51.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
+                    data-lightbox-alt="Khối nữ gìn giữ hòa bình trang bị STV 215. Ảnh HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_nu___gi_n_giu___ho_a_bi_nh_trang_bi__STV_215._A_nh_HOA_NG_TRIE__U_1_f0a90b3c.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
+                    data-lightbox-alt="Khối tác chiến không gian mạng được trang bị súng tiểu liên STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_ta_c_chie__n_kho_ng_gian_ma_ng__u_o__c_trang_bi__su_ng_tie__u_lie_n_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_a4c334ac.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
+                    data-lightbox-alt="Khối đặc nhiệm dù với mũ bảo hộ và súng STV-215 tại A50. Ảnh HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i__a__c_nhie__m_du__vo__i_mu__ba_o_ho___va__su_ng_STV-215_ta_i_A50._A_nh_HOA_NG_TRIE__U_b6c7ffad.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  <div
+                    class="editorial-media-frame relative flex-shrink-0 w-[82vw] sm:w-[56vw] lg:w-[44vw] max-w-[680px] aspect-[3/2] bg-olive-950"
+                    data-lightbox-src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
+                    data-lightbox-alt="Khối chiến sĩ lục quân mang súng STV-380 có gắn ống phóng lựu dưới nòng OPL-40M. Ảnh: HOÀNG TRIỀU"
+                  >
+                    <img
+                      src="/assets/aistudio/Kho__i_chie__n_si__lu_c_qua_n_mang_su_ng_STV-380_co__ga__n_o__ng_pho_ng_lu__u_du_o__i_no_ng_OPL-40M._A_NH_HOA_NG_TRIE__U_1_8fa12e9a.jpg"
+                      alt=""
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
         </section>
 
         <!-- 3 EDITORIAL BOXES ON DEEP MILITARY GREEN CANVAS (#08321F) -->
@@ -1221,18 +1745,17 @@
             <aside class="bg-olive-900 border border-olive-500/35 p-7 sm:p-10 reveal-block">
               <div class="h-[2px] w-12 bg-olive-300 mb-5" aria-hidden="true"></div>
               <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
-                <strong class="font-mono text-olive-300 tracking-wider mr-2">BOX:</strong>Hiện nay, Nhà máy Z111 đang vận hành dây chuyền sản xuất hàng loạt súng trường bộ binh STV380 và STV215 với số lượng hàng chục ngàn khẩu mỗi năm, trang bị đại trà cho nhiều đơn vị trong toàn quân, dần thay thế các dòng súng cũ trong quân đội. STV cũng được đưa vào huấn luyện và kiểm tra bắn đạn thật đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng năm 2026.
+                Hiện nay, Nhà máy Z111 đang vận hành dây chuyền sản xuất hàng loạt súng trường bộ binh STV380 và STV215 với số lượng hàng chục ngàn khẩu mỗi năm, trang bị đại trà cho nhiều đơn vị trong toàn quân, dần thay thế các dòng súng cũ trong quân đội. STV cũng được đưa vào huấn luyện và kiểm tra bắn đạn thật đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng năm 2026.
               </p>
             </aside>
 
             <!-- BOX 2: STV380 Verbatim + Tabular Metrics Extracted Strictly From BOX 2 -->
             <aside class="bg-olive-900 border border-olive-500/40 overflow-hidden reveal-block">
               <div class="p-7 sm:p-10 border-b border-olive-700/80">
-                <div class="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+                <div class="mb-5">
                   <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
                     STV380
                   </h3>
-                  <span class="font-mono text-xs tracking-widest text-olive-500 font-semibold">BOX</span>
                 </div>
                 <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
                   Súng STV380 nặng 3,6kg (không có đạn) và 4,4kg (khi có đạn - hộp tiếp đạn 30 viên), sử dụng đạn 7,62mm, mỗi băng đạn có 30 viên, sơ tốc đầu đạn 700m/s với tầm bắn 300m, có thể bắn được 700-950 phát mỗi phút. Tuổi thọ nòng súng STV380 đạt 15.000 phát bắn.
@@ -1302,11 +1825,10 @@
 
                 <!-- Right Verbatim BOX 3 Content -->
                 <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-                  <div class="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+                  <div class="mb-5">
                     <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
                       Súng máy 7,62-6N
                     </h3>
-                    <span class="font-mono text-xs tracking-widest text-olive-500 font-semibold">BOX</span>
                   </div>
                   <div class="prose-emag-dark">
                     <p>
@@ -1323,40 +1845,6 @@
         </section>
       </article>
     </main>
-
-    <!-- SEMANTIC FOOTER -->
-    <footer class="bg-[#052315] text-olive-200 border-t border-olive-700/60 py-10">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div>
-          <div class="font-display-vn text-base sm:text-lg font-semibold text-paper-50 tracking-wide">
-            Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-serif text-olive-200/85 mt-1">
-            <span>Báo SGGP</span>
-            <span aria-hidden="true">·</span>
-            <span>Bài 1: STV và câu chuyện vượt qua huyền thoại</span>
-          </div>
-        </div>
-
-        <button
-          id="back-to-top"
-          type="button"
-          class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-mono text-paper-50 border border-olive-300/45 hover:border-olive-300 hover:bg-olive-900 transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
-        >
-          <span>Lên đầu trang</span>
-          <svg
-            aria-hidden="true"
-            class="w-3.5 h-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-          >
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
-      </div>
-    </footer>
 
     <!-- FULL-SCREEN IMAGE LIGHTBOX -->
     <div
