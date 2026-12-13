@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@300;400;500;600;700&family=Saira:ital,wght@0,500;0,600;1,400;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Oswald:wght@300;400;500;600;700&family=Saira:ital,wght@0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
 
@@ -66,17 +66,17 @@
 
     <style>
       :root {
-        --reading-size: 1.125rem;
+        --reading-size: 1.25rem;
         --reading-lh: 1.85;
       }
 
       body.font-size-lg {
-        --reading-size: 1.25rem;
+        --reading-size: 1.375rem;
         --reading-lh: 1.9;
       }
 
       body.font-size-xl {
-        --reading-size: 1.375rem;
+        --reading-size: 1.5rem;
         --reading-lh: 1.92;
       }
 
@@ -99,16 +99,30 @@
         line-height: var(--reading-lh);
         margin-bottom: 1.65rem;
         color: #0d291b;
+        text-align: justify;
+        text-align-last: left;
         transition: font-size 160ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .prose-emag-dark p {
+        font-family: 'Lora', Georgia, serif;
+        font-weight: 400;
         font-size: var(--reading-size);
         line-height: var(--reading-lh);
         margin-bottom: 1.5rem;
         color: #f0f1e5;
         letter-spacing: 0.008em;
+        text-align: justify;
+        text-align-last: left;
         transition: font-size 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      #ho-so-box .prose-emag-dark p {
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-weight: 400;
+        font-size: calc(var(--reading-size) - 0.125rem);
+        line-height: 1.8;
+        letter-spacing: 0.004em;
       }
 
       /* Tabular numerals for defense specifications */
@@ -237,6 +251,37 @@
       .parade-glide-zoom .editorial-media-frame:focus-visible img,
       .parade-glide-zoom .editorial-media-frame:active img {
         transform: scale(1);
+      }
+
+      /* Box 3 (7,62-6N): left cutout (+20% size) with smooth rightward gradient on PC (lg+) only */
+      @media (min-width: 1024px) {
+        .box3-gun-mask {
+          -webkit-mask-image: linear-gradient(
+            to right,
+            #000 0%,
+            #000 78%,
+            rgba(0, 0, 0, 0.45) 91%,
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            to right,
+            #000 0%,
+            #000 78%,
+            rgba(0, 0, 0, 0.45) 91%,
+            transparent 100%
+          );
+        }
+
+        .box3-right-gradient {
+          background: linear-gradient(
+            90deg,
+            rgba(15, 68, 35, 0) 0%,
+            rgba(15, 68, 35, 0) 42%,
+            rgba(13, 62, 33, 0.68) 53%,
+            rgba(10, 54, 31, 0.94) 65%,
+            rgba(8, 50, 31, 1) 100%
+          );
+        }
       }
 
       .glide-group {
@@ -1883,9 +1928,9 @@
                     <span class="font-display-vn text-xl text-olive-300">STV-215 · A50</span>
                   </div>
                 </div>
-                <div class="lg:col-span-8 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+                <div class="lg:col-span-8 p-7 sm:p-10 lg:p-12 flex flex-col justify-center prose-emag-dark">
                   <div class="h-[2px] w-12 bg-olive-300 mb-5" aria-hidden="true"></div>
-                  <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
+                  <p class="mb-0">
                     Hiện nay, Nhà máy Z111 đang vận hành dây chuyền sản xuất hàng loạt súng trường bộ binh STV380 và STV215 với số lượng hàng chục ngàn khẩu mỗi năm, trang bị đại trà cho nhiều đơn vị trong toàn quân, dần thay thế các dòng súng cũ trong quân đội. STV cũng được đưa vào huấn luyện và kiểm tra bắn đạn thật đối với quân nhân chuyên nghiệp, công nhân và viên chức quốc phòng năm 2026.
                   </p>
                 </div>
@@ -1913,13 +1958,13 @@
                   <span class="font-display-vn text-2xl text-olive-300">STV380 · Nhà máy Z111</span>
                 </div>
               </div>
-              <div class="p-7 sm:p-10 border-b border-olive-700/80">
+              <div class="p-7 sm:p-10 border-b border-olive-700/80 prose-emag-dark">
                 <div class="mb-5">
                   <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
                     STV380
                   </h3>
                 </div>
-                <p class="font-serif text-base sm:text-lg lg:text-[1.18rem] leading-[1.85] text-paper-100">
+                <p class="mb-0">
                   Súng STV380 nặng 3,6kg (không có đạn) và 4,4kg (khi có đạn - hộp tiếp đạn 30 viên), sử dụng đạn 7,62mm, mỗi băng đạn có 30 viên, sơ tốc đầu đạn 700m/s với tầm bắn 300m, có thể bắn được 700-950 phát mỗi phút. Tuổi thọ nòng súng STV380 đạt 15.000 phát bắn.
                 </p>
               </div>
@@ -1927,73 +1972,84 @@
               <!-- Clean tabular specification strip derived strictly from the exact figures in BOX 2 -->
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 divide-x divide-olive-700/70 bg-olive-950/65">
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-paper-50 tabular-nums">3,6kg / 4,4kg</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-paper-50 tabular-nums tracking-tight">3,6kg / 4,4kg</div>
                   <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Không đạn / có đạn</div>
                 </div>
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-olive-300 tabular-nums">7,62mm · 30 viên</div>
-                  <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Đạn &amp; băng đạn</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-olive-300 tabular-nums tracking-tight">7,62mm · 30 viên</div>
+                  <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Đạn và băng đạn</div>
                 </div>
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-paper-50 tabular-nums">700m/s</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-paper-50 tabular-nums tracking-tight">700m/s</div>
                   <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Sơ tốc đầu đạn</div>
                 </div>
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-olive-300 tabular-nums">300m</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-olive-300 tabular-nums tracking-tight">300m</div>
                   <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Tầm bắn</div>
                 </div>
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-paper-50 tabular-nums">700-950</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-paper-50 tabular-nums tracking-tight">700-950</div>
                   <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Phát mỗi phút</div>
                 </div>
                 <div class="p-5 sm:p-6">
-                  <div class="font-mono text-lg sm:text-xl font-semibold text-olive-300 tabular-nums">15.000</div>
+                  <div class="font-['Saira',sans-serif] text-lg sm:text-xl font-semibold text-olive-300 tabular-nums tracking-tight">15.000</div>
                   <div class="font-serif text-xs sm:text-sm text-olive-200 mt-1.5">Phát bắn tuổi thọ nòng</div>
                 </div>
               </div>
             </aside>
 
             <!-- BOX 3: Súng máy 7,62-6N -->
-            <aside class="relative overflow-hidden bg-olive-900 border border-olive-500/35 pt-7 px-7 pb-0 sm:pt-10 sm:px-10 sm:pb-0 reveal-block">
-              <div class="mb-5">
-                <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
-                  Súng máy 7,62-6N
-                </h3>
+            <aside class="relative overflow-hidden bg-olive-900 border border-olive-500/35 flex flex-col reveal-block">
+              <figure class="order-1 lg:order-none m-0 relative w-full lg:absolute lg:bottom-0 lg:left-0 lg:w-[56%] z-0">
+                <div
+                  class="editorial-media-frame box3-gun-mask relative w-full"
+                  data-lightbox-src="/assets/aistudio/7_62-6N_c257c6a2.png"
+                  data-lightbox-alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Phóng to hình ảnh Súng máy 7,62-6N"
+                >
+                  <img
+                    src="/assets/aistudio/7_62-6N_c257c6a2.png"
+                    alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
+                    referrerpolicy="no-referrer"
+                    loading="lazy"
+                    class="w-full h-auto object-contain object-left-bottom origin-bottom-left block"
+                  />
+                  <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6 text-center">
+                    <span class="font-display-vn text-2xl text-olive-300">Súng máy 7,62-6N</span>
+                  </div>
+                </div>
+                <figcaption class="lg:hidden px-7 sm:px-10 pt-3 pb-1 text-right">
+                  <span class="inline-block text-xs sm:text-sm leading-relaxed text-olive-200 font-serif italic border-r-2 border-olive-300/75 pr-3">
+                    Súng máy 7,62-6N. <span class="not-italic font-medium text-paper-50">Ảnh: GIAO LINH</span>
+                  </span>
+                </figcaption>
+              </figure>
+              <div
+                aria-hidden="true"
+                class="box3-right-gradient pointer-events-none hidden lg:block lg:absolute lg:inset-0 z-10"
+              ></div>
+              <div class="order-2 lg:order-1 relative z-20 w-full px-7 pt-5 sm:px-10 sm:pt-6 lg:px-12 lg:pt-11 lg:pb-2">
+                <div class="mb-5">
+                  <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
+                    Súng máy 7,62-6N
+                  </h3>
+                </div>
+                <div class="prose-emag-dark">
+                  <p class="lg:mb-3">
+                    Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun). Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
+                  </p>
+                </div>
               </div>
-              <div class="prose-emag-dark">
-                <p class="mb-4 sm:mb-5">
-                  Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun). Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
-                </p>
-              </div>
-              <div class="grid grid-cols-12 gap-x-4 sm:gap-x-7 md:gap-x-8 items-end">
-                <div class="col-span-12 md:col-span-8 md:col-start-5 md:row-start-1 prose-emag-dark self-start">
-                  <p class="mb-5 md:mb-0">
+              <div class="order-3 lg:order-2 relative z-20 w-full px-7 pt-0 pb-7 sm:px-10 sm:pb-10 lg:ml-auto lg:w-[50%] lg:min-h-[440px] xl:min-h-[480px] lg:pt-2 lg:pb-11 lg:pr-12 lg:pl-8 lg:flex lg:flex-col lg:justify-between">
+                <div class="prose-emag-dark">
+                  <p class="mb-0">
                     Súng có hỏa lực mạnh, được trang bị trên các phương tiện chiến đấu, tàu xuồng chiến đấu, trực thăng, máy bay, dùng để kiềm chế hỏa lực, tiêu hao sinh lực đối phương; tích hợp trên các hệ thống điều khiển tự động tiêu diệt UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
                   </p>
                 </div>
-                <figure class="col-span-7 sm:col-span-6 md:col-span-4 md:col-start-1 md:row-start-1 md:row-span-2 -ml-7 sm:-ml-10 m-0 self-end">
-                  <div
-                    class="editorial-media-frame relative w-full max-w-[360px]"
-                    data-lightbox-src="/assets/aistudio/7_62-6N_c257c6a2.png"
-                    data-lightbox-alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
-                    role="button"
-                    tabindex="0"
-                    aria-label="Phóng to hình ảnh Súng máy 7,62-6N"
-                  >
-                    <img
-                      src="/assets/aistudio/7_62-6N_c257c6a2.png"
-                      alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
-                      referrerpolicy="no-referrer"
-                      loading="lazy"
-                      class="w-full h-auto object-contain object-left-bottom origin-bottom-left block"
-                    />
-                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6 text-center">
-                      <span class="font-display-vn text-2xl text-olive-300">Súng máy 7,62-6N</span>
-                    </div>
-                  </div>
-                </figure>
-                <div class="col-span-5 sm:col-span-6 md:col-span-8 md:col-start-5 md:row-start-2 self-end mt-4 md:mt-6 pb-5 sm:pb-8 text-right">
-                  <p class="m-0 inline-block text-xs sm:text-sm md:text-[0.95rem] leading-relaxed text-olive-200 font-serif italic border-r-2 border-olive-300/75 pr-3 sm:pr-3.5">
+                <div class="hidden lg:block mt-6 text-right">
+                  <p class="m-0 inline-block text-sm lg:text-[0.95rem] leading-relaxed text-olive-200 font-serif italic border-r-2 border-olive-300/75 pr-3.5">
                     Súng máy 7,62-6N. <span class="not-italic font-medium text-paper-50">Ảnh: GIAO LINH</span>
                   </p>
                 </div>
