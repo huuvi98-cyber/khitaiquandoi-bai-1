@@ -450,6 +450,85 @@
         animation: stvMetallicSheen 4.6s cubic-bezier(0.22, 1, 0.36, 1) 650ms infinite;
       }
 
+      /* Luminous light tracing along letter outlines for cover headline */
+      @keyframes textEdgeLightSweep {
+        0% {
+          -webkit-mask-position: 112% 0;
+          mask-position: 112% 0;
+          opacity: 0;
+        }
+        4% {
+          opacity: 1;
+        }
+        30% {
+          -webkit-mask-position: -16% 0;
+          mask-position: -16% 0;
+          opacity: 1;
+        }
+        35%,
+        100% {
+          -webkit-mask-position: -16% 0;
+          mask-position: -16% 0;
+          opacity: 0;
+        }
+      }
+
+      .headline-edge-light {
+        position: relative;
+        display: inline-block;
+      }
+
+      .headline-edge-light::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: none;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        -webkit-text-stroke: 1.35px rgba(255, 253, 236, 0.96);
+        filter: drop-shadow(0 0 5px rgba(255, 252, 224, 0.92))
+          drop-shadow(0 0 11px rgba(186, 186, 140, 0.65));
+        -webkit-mask-image: linear-gradient(
+          112deg,
+          transparent 0%,
+          transparent 36%,
+          rgba(0, 0, 0, 0.45) 44%,
+          #000000 50%,
+          rgba(0, 0, 0, 0.45) 56%,
+          transparent 64%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          112deg,
+          transparent 0%,
+          transparent 36%,
+          rgba(0, 0, 0, 0.45) 44%,
+          #000000 50%,
+          rgba(0, 0, 0, 0.45) 56%,
+          transparent 64%,
+          transparent 100%
+        );
+        -webkit-mask-size: 260% 100%;
+        mask-size: 260% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: 112% 0;
+        mask-position: 112% 0;
+        animation: textEdgeLightSweep 5s cubic-bezier(0.25, 0.9, 0.35, 1) var(--edge-delay, 0.4s) infinite;
+      }
+
+      .stv-metallic.headline-edge-light::after {
+        -webkit-text-stroke: 1.6px rgba(255, 254, 240, 0.98);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .headline-edge-light::after {
+          display: none;
+        }
+      }
+
       /* Fallback container when media fails */
       .img-fallback {
         display: none;
@@ -574,10 +653,12 @@
                 <span class="inline-block font-light tracking-[0.16em] text-olive-300 pb-1 border-b border-olive-300/80">Bài 1:</span>
               </span>
               <span class="block">
-                <span class="stv-metallic font-bold text-[1.22em] tracking-[0.03em]">STV</span>
-                <span class="font-semibold text-[0.85em] tracking-tight text-paper-100"> và câu chuyện</span>
+                <span class="stv-metallic headline-edge-light font-bold text-[1.22em] tracking-[0.03em]" data-text="STV" style="--edge-delay: 0.4s;">STV</span>
+                <span class="headline-edge-light font-semibold text-[0.85em] tracking-tight text-paper-100 ml-[0.18em]" data-text="và câu chuyện" style="--edge-delay: 0.85s;">và câu chuyện</span>
               </span>
-              <span class="block font-semibold text-[0.85em] tracking-tight text-paper-100">vượt qua huyền thoại</span>
+              <span class="block">
+                <span class="headline-edge-light font-semibold text-[0.85em] tracking-tight text-paper-100" data-text="vượt qua huyền thoại" style="--edge-delay: 1.45s;">vượt qua huyền thoại</span>
+              </span>
             </h1>
           </div>
         </div>
@@ -690,7 +771,7 @@
               class="font-display-vn font-bold text-olive-950 tracking-tight leading-tight pb-5 border-b border-olive-700/25"
               style="font-size: clamp(2rem, 4vw, 3.25rem);"
             >
-              Khoảnh khắc đáng tự hào
+              Khoảnh khắc tự hào
             </h2>
           </div>
 
@@ -878,7 +959,7 @@
           <!-- Continuing Narrative of Section 1 (Part 1) -->
           <div class="max-w-3xl mx-auto px-5 sm:px-8 prose-emag reveal-block">
             <p class="mb-0">
-              Đầu tháng 11, trong cái nắng hanh hao lúc giao mùa, những người lính Z11 say sưa kể về những khẩu súng STV với đầy ắp niềm tự hào về truyền thống gần 70 năm của nhà máy. Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111, chia sẻ, gần 70 năm trước, khi mới thành lập, nhà máy được giao nhiệm vụ sửa chữa, cải tiến các loại vũ khí phục vụ cuộc kháng chiến chống Mỹ, cứu nước. Ngay cả khi đã tiếp nhận dây chuyền sản xuất súng AK, những người lính quân giới vẫn phải làm việc trong điều kiện trang thiết bị, công nghệ còn thiếu thốn đủ bề.
+              Đầu tháng 11, trong cái nắng hanh hao lúc giao mùa, những người lính Z111 say sưa kể về những khẩu súng STV với đầy ắp niềm tự hào về truyền thống gần 70 năm của nhà máy. Thượng tá Đặng Duy Thái, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z111, chia sẻ, gần 70 năm trước, khi mới thành lập, nhà máy được giao nhiệm vụ sửa chữa, cải tiến các loại vũ khí phục vụ cuộc kháng chiến chống Mỹ, cứu nước. Ngay cả khi đã tiếp nhận dây chuyền sản xuất súng AK, những người lính quân giới vẫn phải làm việc trong điều kiện trang thiết bị, công nghệ còn thiếu thốn đủ bề.
             </p>
           </div>
 
@@ -924,7 +1005,7 @@
               Bước ngoặt quan trọng, vào năm 2012, khi Nhà máy Z111 tiếp nhận công nghệ sản xuất súng Galil ACE 31/32 của Israel. Vốn liếng tri thức, kinh nghiệm tích lũy qua nhiều thập niên giúp đội ngũ kỹ sư, công nhân nhà máy nhanh chóng tiếp cận và từng bước làm chủ công nghệ mới. Từ những thành công ấy, nhà máy tiếp tục nghiên cứu, phát triển thêm 19 loại vũ khí, góp phần đáp ứng yêu cầu hiện đại hóa trang bị của quân đội. Song, đích đến của những người lính quân giới là chủ động nghiên cứu, phát triển sản phẩm phù hợp với thực tiễn của quân đội Việt Nam.
             </p>
             <p>
-              Trong quá trình sản xuất Galil ACE, Nhà máy Z111 nhận được nhiều phản hồi về một số điểm chưa thật sự phù hợp với điều kiện huấn luyện, sử dụng của bộ đội ta. Trăn trở, góp nhặt từng ý kiến, cán bộ kỹ thuật Viện Vũ khí và Nhà máy Z111 đã “ngồi lại với nhau” mày mò tìm tòi các giải pháp khắc phục để phát triển dòng súng STV. Đội ngũ nghiên cứu đặc biệt chú trọng sự phù hợp với thể trạng, thói quen thao tác của người lính, đồng thời kế thừa những kinh nghiệm quý được trao truyền qua nhiều thế hệ sử dụng súng AK. Sự tương thích giữa STV và AK về đạn dược, trang bị đi kèm, cùng những nét tương đồng trong nguyên lý hoạt động, thao tác sử dụng, bảo quản và bảo dưỡng giúp quân đội tận dụng nguồn trang bị sẵn có. Và sau những lần thử nghiệm thành công ấy, trên gương mặt rắn rỏi, can trường của những người lính chợt lăn dài những giọi nước mắt.
+              Trong quá trình sản xuất Galil ACE, Nhà máy Z111 nhận được nhiều phản hồi về một số điểm chưa thật sự phù hợp với điều kiện huấn luyện, sử dụng của bộ đội ta. Trăn trở, góp nhặt từng ý kiến, cán bộ kỹ thuật Viện Vũ khí và Nhà máy Z111 đã “ngồi lại với nhau” mày mò tìm tòi các giải pháp khắc phục để phát triển dòng súng STV. Đội ngũ nghiên cứu đặc biệt chú trọng sự phù hợp với thể trạng, thói quen thao tác của người lính, đồng thời kế thừa những kinh nghiệm quý được trao truyền qua nhiều thế hệ sử dụng súng AK. Sự tương thích giữa STV và AK về đạn dược, trang bị đi kèm, cùng những nét tương đồng trong nguyên lý hoạt động, thao tác sử dụng, bảo quản và bảo dưỡng giúp quân đội tận dụng nguồn trang bị sẵn có. Và sau những lần thử nghiệm thành công ấy, trên gương mặt rắn rỏi, can trường của những người lính chợt lăn dài những giọt nước mắt.
             </p>
             <p>
               Sau đó, STV ra đời nhiều phiên bản như STV380, STV410, STV416, STV022, STV215… Trong đó, Viện Vũ khí thiết kế STV215 và STV380, Nhà máy Z111 đảm nhiệm sản xuất; riêng với STV022, nhà máy chủ động cả khâu thiết kế và sản xuất… Trung tá Nguyễn Hoàng Phú, Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z111, nhấn mạnh, STV380 (chiều dài nòng 380mm) là một trong những sản phẩm tiêu biểu cho năng lực nghiên cứu, sáng tạo của ngành quân giới. Khắc phục những hạn chế của Galil ACE đối với bộ đội Việt Nam như tay cầm to, khó cơ động, STV380 được thiết kế với báng súng có thể gập lại để thu gọn chiều dài tổng thể, giúp súng gọn nhẹ, dễ dàng di chuyển, thao tác. Hệ thống tiếp đạn được chuyển từ bên trái sang phải, đi kèm với khóa an toàn. Sự thay đổi này phù hợp với thói quen sử dụng của người lính. Những ưu điểm nổi bật của STV380 là tốc độ bắn cao, tạo ưu thế về hỏa lực; khả năng lắp lẫn giữa các chi tiết đạt 100%, bảo đảm tính đồng bộ và khả năng thay thế trong quá trình sử dụng; khả năng tích hợp phụ kiện nhờ các dải ray Picatinny tiêu chuẩn. Thiết kế này cho phép gắn thêm kính ngắm quang học, hồng ngoại, đèn pin, tay cầm phụ, súng phóng lựu… làm tăng khả năng tác chiến của bộ đội trên chiến trường. Đây cũng là xu thế chung của các loại súng trường tấn công hiện đại.
@@ -1873,19 +1954,49 @@
             </aside>
 
             <!-- BOX 3: Súng máy 7,62-6N -->
-            <aside class="bg-olive-900 border border-olive-500/35 p-7 sm:p-10 reveal-block">
+            <aside class="relative overflow-hidden bg-olive-900 border border-olive-500/35 pt-7 px-7 pb-0 sm:pt-10 sm:px-10 sm:pb-0 reveal-block">
               <div class="mb-5">
                 <h3 class="font-display-vn text-2xl sm:text-3xl font-bold text-olive-300 tracking-wide">
                   Súng máy 7,62-6N
                 </h3>
               </div>
               <div class="prose-emag-dark">
-                <p>
-                  Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun), nguyên mẫu tham khảo trực tiếp là dòng súng máy M134 Minigun của Mỹ. Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
+                <p class="mb-4 sm:mb-5">
+                  Súng máy 7,62-6N được phát triển dựa trên nguyên lý cụm nòng xoay (Gatling gun). Súng vận hành bằng cụm 6 nòng xoay, sử dụng đạn 7,62 x 51mm, đạt tốc độ bắn cực nhanh (lên tới hàng ngàn viên/phút), tạo ra mật độ hỏa lực dày đặc nhằm chế áp mục tiêu và đạt hiệu suất sát thương cao.
                 </p>
-                <p class="mb-0">
-                  Súng có hỏa lực mạnh, được trang bị trên các phương tiện chiến đấu, tàu xuồng chiến đấu, trực thăng, máy bay, dùng để kiềm chế hỏa lực, tiêu hao sinh lực đối phương; tích hợp trên các hệ thống điều khiển tự động tiêu diệt UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
-                </p>
+              </div>
+              <div class="grid grid-cols-12 gap-x-4 sm:gap-x-7 md:gap-x-8 items-end">
+                <div class="col-span-12 md:col-span-8 md:col-start-5 md:row-start-1 prose-emag-dark self-start">
+                  <p class="mb-5 md:mb-0">
+                    Súng có hỏa lực mạnh, được trang bị trên các phương tiện chiến đấu, tàu xuồng chiến đấu, trực thăng, máy bay, dùng để kiềm chế hỏa lực, tiêu hao sinh lực đối phương; tích hợp trên các hệ thống điều khiển tự động tiêu diệt UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UGV (phương tiện hoạt động trên mặt đất không người lái)…
+                  </p>
+                </div>
+                <figure class="col-span-7 sm:col-span-6 md:col-span-4 md:col-start-1 md:row-start-1 md:row-span-2 -ml-7 sm:-ml-10 m-0 self-end">
+                  <div
+                    class="editorial-media-frame relative w-full max-w-[360px]"
+                    data-lightbox-src="/assets/aistudio/7_62-6N_c257c6a2.png"
+                    data-lightbox-alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Phóng to hình ảnh Súng máy 7,62-6N"
+                  >
+                    <img
+                      src="/assets/aistudio/7_62-6N_c257c6a2.png"
+                      alt="Súng máy 7,62-6N. Ảnh: GIAO LINH"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-auto object-contain object-left-bottom origin-bottom-left block"
+                    />
+                    <div class="img-fallback absolute inset-0 bg-gradient-to-br from-olive-950 to-olive-700 items-center justify-center p-6 text-center">
+                      <span class="font-display-vn text-2xl text-olive-300">Súng máy 7,62-6N</span>
+                    </div>
+                  </div>
+                </figure>
+                <div class="col-span-5 sm:col-span-6 md:col-span-8 md:col-start-5 md:row-start-2 self-end mt-4 md:mt-6 pb-5 sm:pb-8 text-right">
+                  <p class="m-0 inline-block text-xs sm:text-sm md:text-[0.95rem] leading-relaxed text-olive-200 font-serif italic border-r-2 border-olive-300/75 pr-3 sm:pr-3.5">
+                    Súng máy 7,62-6N. <span class="not-italic font-medium text-paper-50">Ảnh: GIAO LINH</span>
+                  </p>
+                </div>
               </div>
             </aside>
           </div>
