@@ -588,6 +588,21 @@
         display: none;
       }
 
+      /* Universal aspect-ratio cover sizing (bulletproof on iOS Safari, Android & in-app WebViews) */
+      .hero-cover::before {
+        content: '';
+        display: block;
+        width: 0;
+        flex-shrink: 0;
+        padding-top: 133.3333%;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-cover::before {
+          padding-top: 47.8125%;
+        }
+      }
+
       /* Visible focus rings */
       a:focus-visible,
       button:focus-visible {
@@ -627,20 +642,34 @@
     <header
       id="top"
       aria-label="Trang bìa E-Magazine"
-      class="relative aspect-[3/4] lg:aspect-[16/7.65] w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
+      class="hero-cover relative w-full flex items-end bg-olive-950 text-paper-50 overflow-hidden"
     >
-      <!-- Full-bleed background video with parallax & resilient fallback -->
-      <div id="hero-media-wrap" class="absolute inset-0 w-full h-full">
+      <!-- Full-bleed background video with instant real-frame backdrop & resilient fallback -->
+      <div id="hero-media-wrap" class="absolute inset-0 w-full h-full overflow-hidden">
+        <img
+          src="/assets/aistudio/cover_video_poster.jpg"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchpriority="high"
+          class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] brightness-[1.2] contrast-[1.06] pointer-events-none select-none"
+        />
         <video
           id="hero-parallax-media"
           autoplay
           muted
           loop
           playsinline
+          webkit-playsinline="true"
+          x5-playsinline="true"
+          x5-video-player-type="h5"
+          disablepictureinpicture
           preload="auto"
+          poster="/assets/aistudio/cover_video_poster.jpg"
           aria-label="Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực"
-          class="w-full h-full object-cover object-center will-change-transform scale-[1.03] brightness-[1.2] contrast-[1.06]"
+          class="relative z-[1] w-full h-full object-cover object-center lg:will-change-transform scale-[1.03] brightness-[1.2] contrast-[1.06]"
         >
+          <source src="/assets/aistudio/Khi_tai-bai_1_web.mp4" type="video/mp4" />
           <source src="/assets/aistudio/Khi_tai-bai_1_9ce72b6b.mp4" type="video/mp4" />
         </video>
         <div
@@ -652,7 +681,7 @@
         </div>
         <!-- Measured deep army-green contrast scrims (#08321F) -->
         <div
-          class="absolute inset-0 pointer-events-none"
+          class="absolute inset-0 z-[2] pointer-events-none"
           style="
             background: linear-gradient(
               95deg,
@@ -664,7 +693,7 @@
           "
         ></div>
         <div
-          class="absolute inset-0 pointer-events-none"
+          class="absolute inset-0 z-[2] pointer-events-none"
           style="
             background: linear-gradient(
               180deg,
@@ -2125,19 +2154,32 @@
         });
 
         if (heroMedia && heroMedia.tagName === 'VIDEO') {
+          heroMedia.defaultMuted = true;
           heroMedia.muted = true;
-          var playPromise = heroMedia.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(function () {});
-          }
-          heroMedia.addEventListener('error', function () {
-            if (heroMedia.parentElement) {
-              heroMedia.parentElement.classList.add('img-has-error');
+          heroMedia.playsInline = true;
+
+          function tryPlayCoverVideo() {
+            if (!heroMedia || !heroMedia.paused) return;
+            var playPromise = heroMedia.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {});
             }
+          }
+
+          tryPlayCoverVideo();
+          heroMedia.addEventListener('canplay', tryPlayCoverVideo, { once: true });
+          window.addEventListener('touchstart', tryPlayCoverVideo, { passive: true, once: true });
+          window.addEventListener('click', tryPlayCoverVideo, { passive: true, once: true });
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) tryPlayCoverVideo();
+          });
+
+          heroMedia.addEventListener('error', function () {
+            heroMedia.style.display = 'none';
           });
         }
 
-        // 2. Reading Progress & Subtle Hero Parallax (rAF throttled)
+        // 2. Reading Progress & Subtle Hero Parallax (rAF throttled, desktop only to avoid iOS Safari video drop)
         var ticking = false;
 
         function updateScrollEffects() {
@@ -2150,9 +2192,16 @@
             progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
           }
 
-          if (heroMedia && !prefersReducedMotion && scrollY < window.innerHeight * 1.2) {
+          if (
+            heroMedia &&
+            !prefersReducedMotion &&
+            window.innerWidth >= 1024 &&
+            scrollY < window.innerHeight * 1.2
+          ) {
             var offset = Math.round(scrollY * 0.16);
             heroMedia.style.transform = 'translate3d(0, ' + offset + 'px, 0) scale(1.03)';
+          } else if (heroMedia && window.innerWidth < 1024 && heroMedia.style.transform) {
+            heroMedia.style.transform = '';
           }
 
           ticking = false;
